@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3f3027"><meta name="description" content="집사 카피바라 바라와 함께하는 아늑한 카페 타이쿤. 주문받고 음료를 만들고 작은 카페를 키워요. 설치·로그인·서버 없이 즐기세요.">
+<title>Cafe BARA · 작은 카페의 하루</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="assets/ui/icon-192.png">
+<link rel="preload" href="assets/backgrounds/cafe_morning.webp" as="image"><link rel="preload" href="assets/sprites/bara_atlas.webp" as="image"><link rel="preload" href="assets/sprites/guests_atlas.webp" as="image">
+<link rel="stylesheet" href="style.css"><script src="game.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><img class="brand-avatar" src="assets/gallery/original_01.webp" alt="카피바라 바라"><span><b>CAFE <em>BARA</em></b><small>TRANSPARENT SPRITE EDITION</small></span></div>
+ <div class="nav-actions"><span id="saveStatus" class="save-status">● 로컬 저장</span><button id="soundBtn" class="icon-btn" type="button" aria-label="효과음 켜기">🔇</button><button id="bookBtn" class="outline-btn" type="button">🍰 레시피</button><button id="galleryBtn" class="outline-btn" type="button">🐾 바라의 일상</button><button id="helpBtn" class="outline-btn" type="button">? 놀이 방법</button><button id="pauseBtn" class="outline-btn" type="button" disabled>Ⅱ 일시정지</button></div>
+</header>
+<main class="app">
+ <section class="hud" aria-label="운영 현황">
+  <div class="stat"><span>운영 일차</span><strong id="dayStat">DAY 01</strong><small id="weatherStat">☀ 햇살 가득한 아침</small></div>
+  <div class="stat"><span>현재 자금</span><strong id="coinStat">🪙 185</strong><small id="earningStat">오늘 매출 0</small></div>
+  <div class="stat"><span>카페 평판</span><strong id="repStat">⭐ 4.0</strong><small id="comboStat">연속 서빙 0</small></div>
+  <div class="stat"><span>오늘의 목표</span><strong id="goalStat">0 / 7 잔</strong><small id="servedStat">손님을 기다리는 중</small></div>
+  <div class="stat time-stat"><span>영업 종료까지</span><strong id="clockStat">02:30</strong><div class="clock-track"><i id="clockFill" style="width:100%"></i></div></div>
+ </section>
+ <div class="layout">
+  <section class="scene-panel" aria-label="바라의 카페 풍경">
+   <div class="section-title scene-heading"><div><span class="eyebrow">SCENE 01 · CAFE LIFE</span><h1>카피바라 바라의 작은 카페</h1></div><span class="day-tag" id="sceneDay">아침의 카페</span></div>
+   <div class="scene" id="scene">
+    <img id="sceneBg" class="scene-bg" src="assets/backgrounds/cafe_morning.webp" alt="나무 카운터와 커피머신이 있는 따뜻한 카페 실내">
+    <div class="scene-vignette"></div>
+    <div class="weather-particles" id="weatherParticles" aria-hidden="true"></div>
+    <div class="hanging-note">✧ <span id="eventStatus">바라가 카페를 준비하고 있어요</span></div>
+    <div class="scene-speech" id="baraSpeech" aria-live="polite">어서 오세요! 오늘도 맛있는 한 잔을 준비할게요 ☕</div>
+    <div class="guest-stage" id="guestStage" aria-label="방문한 손님"></div>
+    <div id="baraSprite" class="bara-sprite sprite-frame" role="img" aria-label="카피바라 바리스타 바라" data-motion="idle"></div>
+    <div class="scene-label">CAFE BARA <span>·</span> SPRITE EDITION</div>
+    <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+   </div>
+   <div class="scene-bottom"><span id="liveMessage">✦ 바라가 반갑게 맞이할 준비를 하고 있어요.</span><button type="button" id="startStopBtn" class="small-primary">▶ 영업 시작</button></div>
+   <div class="bottom-panes">
+    <section class="upgrades-card"><div class="pane-heading"><div><span class="eyebrow">GROW YOUR CAFÉ</span><h2>🪴 카페 성장</h2></div><span id="upgradeHint">업그레이드로 더 많은 손님을!</span></div><div class="upgrades" id="upgradeList"></div></section>
+    <section class="story-card"><div class="pane-heading"><div><span class="eyebrow">BARA'S DIARY</span><h2>✉ 오늘의 기록</h2></div></div><ol id="diaryList" class="diary-list"><li>카페 문을 열 준비가 되었어요.</li></ol></section>
+   </div>
+   <section class="catalog-panel" aria-label="그림으로 보는 카페 메뉴판"><div class="pane-heading"><div><span class="eyebrow">ILLUSTRATED MENU · CAFE BARA</span><h2>🍰 바라의 메뉴판</h2></div><span id="unlockedCount" class="catalog-count">3 / 12 메뉴 오픈</span></div><p class="catalog-intro">한 잔 한 잔, 바라가 만든 음료와 디저트. 메뉴 그림을 누르면 레시피를 볼 수 있어요.</p><div id="menuCatalog" class="catalog-grid"></div></section>
+  </section>
+  <aside class="work-panel" aria-label="카페 주문과 주방">
+   <section class="orders-block"><div class="pane-heading"><div><span class="eyebrow">CUSTOMER ORDERS</span><h2>🔔 주문 대기열 <span class="count-pill" id="orderCount">0</span></h2></div><span class="muted mini">티켓을 눌러 선택</span></div><div id="ordersList" class="orders-list"><div class="empty-orders">문을 열면 손님이 찾아와요!<span>🐾</span></div></div></section>
+   <section class="craft-block"><div class="pane-heading"><div><span class="eyebrow">THE LITTLE KITCHEN</span><h2>🍰 바라의 주방</h2></div><span id="craftStatus" class="status-pill">준비</span></div>
+    <div id="activeOrder" class="active-order"><img src="assets/products/latte.webp" alt="" loading="lazy"><div><b>주문을 선택해주세요</b><p>손님을 누른 후 레시피를 순서대로 완성해요.</p></div></div>
+    <div class="recipe-steps" id="recipeSteps"><span class="step-placeholder">1. 주문 선택　→　2. 재료 담기　→　3. 만들기　→　4. 서빙</span></div>
+    <div class="ingredients-head"><b>재료 보관함</b><span>키보드 1–9, 0, -, = 사용 가능</span></div>
+    <div id="ingredientGrid" class="ingredient-grid"></div>
+    <div class="prep-actions"><button type="button" id="clearBtn" class="soft-button">↺ 비우기</button><button type="button" id="brewBtn" class="action-button" disabled>☕ 만들기</button><button type="button" id="serveBtn" class="action-button serve" disabled>✨ 서빙하기</button></div>
+    <div id="brewProgress" class="brew-progress"><i></i></div><p id="prepHint" class="prep-hint">서빙하면 코인과 평판을 얻어요. 오타를 내면 준비가 초기화돼요!</p>
+   </section>
+   <section class="pantry-block"><div class="pane-heading"><div><span class="eyebrow">MANAGE SUPPLIES</span><h2>🧺 재료 발주</h2></div><span class="muted mini">재료를 살펴보고 보충해요</span></div><div id="stockList" class="stock-list"></div></section>
+  </aside>
+ </div>
+ <footer class="footer">© Cafe BARA · Original fan-inspired café simulation · 게임 데이터는 이 브라우저에만 저장됩니다. · 외부 API, CDN, 로그인 없음.</footer>
+</main>
+<!-- opening panel -->
+<div id="introOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+ <div class="intro-card"><div class="intro-art"><div class="intro-shine"></div><span class="intro-kicker">ORIGINAL CAFE BARA · WARM ILLUSTRATION EDITION</span><h2 id="introTitle">Cafe <em>BARA</em></h2><p>작은 카페의 하루</p></div><div class="intro-content"><div class="intro-highlight">☕ 당신의 카페가 문을 열 준비를 마쳤어요</div><p>손님들의 주문을 듣고, 재료를 차례대로 고르고, 정성껏 서빙해보세요. 모은 수익으로 카페를 꾸미고 새로운 메뉴를 열 수 있어요.</p><div class="intro-chips"><span>🐾 6종 귀여운 손님</span><span>🍓 12종 레시피</span><span>🌦 4가지 카페 풍경</span><span>💾 자동 저장</span></div><button id="playBtn" type="button" class="intro-play">☕ 오늘의 영업 시작하기</button><small>터치 · 마우스 · 키보드 지원 / 첫 방문 튜토리얼 제공</small></div></div>
+</div>
+<div id="modalOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button id="modalClose" class="modal-close" type="button" aria-label="닫기">✕</button><div id="modalContent"></div></div></div>
+<div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+</body></html>
